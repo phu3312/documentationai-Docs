@@ -1,0 +1,126 @@
+---
+title: Core Features
+description: Explore the essential capabilities of Phú Duy that enable seamless documentation management and collaboration.
+---
+
+## Overview
+
+Phú Duy provides powerful tools for managing your documentation effectively. You can organize content hierarchically, collaborate in real time, track changes with version history, and leverage search and export options to streamline your workflow.
+
+<Callout kind="info">
+  These core features form the foundation of Phú Duy. Start with organization to structure your docs, then enable collaboration for team projects.
+</Callout>
+
+<Columns cols={2}>
+  <Card title="Document Organization" icon="layers" href="#document-organization">
+    Build intuitive hierarchies with nested pages and folders.
+  </Card>
+  <Card title="Real-time Collaboration" icon="users" href="#collaboration">
+    Edit documents simultaneously with your team.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#version-history">
+    Track and revert changes effortlessly.
+  </Card>
+  <Card title="Search & Export" icon="search" href="#search-export">
+    Find content quickly and export in multiple formats.
+  </Card>
+</Columns>
+
+## Document Organization and Hierarchy
+
+Create a clear structure for your documentation using folders, pages, and subpages. This ensures easy navigation for users.
+
+```mermaid
+graph TD
+    A[Root Docs] --> B[Getting Started]
+    A --> C[API Reference]
+    B --> D[Installation]
+    B --> E[Quickstart]
+    C --> F[Endpoints]
+    C --> G[Authentication]
+```
+
+<Steps>
+  <Step title="Create Folders" icon="folder">
+    Navigate to your workspace and select <kbd>New Folder</kbd>.
+  </Step>
+  <Step title="Add Pages" icon="file-text">
+    Inside a folder, click <kbd>New Page</kbd> to add content.
+  </Step>
+  <Step title="Nest Subpages" icon="layers">
+    Drag pages under parent pages to build hierarchy.
+  </Step>
+</Steps>
+
+## Collaboration and Real-time Editing
+
+Invite team members to edit documents live. Changes appear instantly for all participants.
+
+<Tabs>
+  <Tab title="Invite Users" icon="user-plus">
+    Share a document link or add emails via the collaboration panel.
+  </Tab>
+  <Tab title="Live Edits" icon="edit-3">
+    Use cursor indicators to see who is editing what section.
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="Markdown,API">
+  ```markdown
+  # Welcome
+
+  Edit this collaboratively.
+  ```
+
+  ```javascript
+  // API to invite collaborator
+  await fetch('https://api.example.com/docs/invite', {
+    method: 'POST',
+    body: JSON.stringify({ email: 'team@company.com', docId: 'doc-123' })
+  });
+  ```
+</CodeGroup>
+
+## Version History and Tracking
+
+Every edit creates a snapshot. Review, compare, and restore previous versions.
+
+<Expandable title="View Change Log" default-open="true">
+  Click the history icon to see a timeline of edits with author names and summaries.
+</Expandable>
+
+| Action | Description | Shortcut |
+|--------|-------------|----------|
+| View History | Open version timeline | `Ctrl+H` |
+| Compare Versions | Diff two snapshots | Select dates |
+| Restore Version | Revert to previous state | Click restore |
+
+## Search and Export Functionalities
+
+Search across all documents with full-text indexing. Export to PDF, HTML, or Markdown.
+
+<Callout kind="tip">
+  Use advanced search operators like `AND`, `OR`, or `"exact phrase"` for precise results.
+</Callout>
+
+<CodeGroup tabs="Search Query,Export API">
+  ```javascript
+  // Search example
+  const results = await searchDocs('authentication API');
+  console.log(results);
+  ```
+
+  ```javascript
+  // Export to PDF
+  await exportDoc('doc-123', { format: 'pdf' });
+  ```
+</CodeGroup>
+
+<Columns cols={2}>
+  <Card title="Next: Quickstart" icon="book-open" href="/quickstart">
+    Set up your first project.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your docs.
+  </Card>
+</Columns>

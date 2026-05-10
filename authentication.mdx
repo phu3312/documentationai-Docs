@@ -1,0 +1,143 @@
+---
+title: Authentication and Permissions
+description: Learn how to secure your Phú Duy workspace with user authentication, roles, and access controls.
+---
+
+## Overview
+
+Phú Duy provides robust authentication and permission systems to secure your workspace. You manage user accounts, invite team members to projects, assign roles, generate API tokens, and configure granular permissions. This ensures only authorized users access sensitive data and features.
+
+<Callout kind="alert">
+  Always use strong passwords and rotate API tokens regularly. Never share tokens in public repositories or client-side code.
+</Callout>
+
+## User Account Management
+
+Create and manage user accounts through the Phú Duy dashboard at `https://dashboard.example.com`.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit `https://dashboard.example.com/signup` and provide your email, password, and workspace name. Verify your email to activate the account.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Navigate to `https://dashboard.example.com/login`. Enter your credentials or use SSO if enabled.
+  </Step>
+  <Step title="Password Reset" icon="key">
+    Click "Forgot Password?" on the login page. Enter your email to receive a reset link.
+  </Step>
+</Steps>
+
+## Team Invitations and Roles
+
+Invite team members and assign roles to control access. Roles determine what actions users can perform.
+
+<Tabs>
+  <Tab title="Invite Members" icon="mail">
+    Go to Workspace Settings > Team. Enter email addresses and select roles. Invited users receive an email with a join link.
+  </Tab>
+  <Tab title="Role Descriptions" icon="shield">
+    
+<Columns cols={2}>
+      <Card title="Admin" icon="shield" href="#">
+        Full access: Manage users, projects, billing, and settings.
+      </Card>
+      <Card title="Editor" icon="edit-3" href="#">
+        Edit projects, invite members, and generate tokens.
+      </Card>
+      <Card title="Viewer" icon="eye" href="#">
+        Read-only access to projects and reports.
+      </Card>
+      <Card title="Developer" icon="code" href="#">
+        API access and project editing, no billing changes.
+      </Card>
+    </Columns>
+
+  </Tab>
+</Tabs>
+
+## API Token Generation
+
+Generate personal access tokens for API authentication. Tokens act as secure, revocable passwords.
+
+<Steps>
+  <Step title="Create Token" icon="key">
+    In dashboard settings, go to API Tokens. Click "Generate New Token", add a name, and set expiration (optional).
+  </Step>
+  <Step title="Use Token" icon="terminal">
+    Copy the token (e.g., `phuduy_abc123def456`). Use it in API requests as `Authorization: Bearer {YOUR_TOKEN}`.
+  </Step>
+  <Step title="Revoke Token" icon="x-circle">
+    Select the token and click "Revoke" to invalidate it immediately.
+  </Step>
+</Steps>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token format: `Bearer phuduy_abc123def456`.
+</ParamField>
+
+<Request tabs="JavaScript,cURL" show-lines="true">
+  ````javascript
+  const response = await fetch('https://api.example.com/v1/projects', {
+    headers: {
+      'Authorization': 'Bearer YOUR_API_TOKEN',
+      'Content-Type': 'application/json'
+    }
+  });
+  ````
+
+  ````bash
+  curl -H "Authorization: Bearer YOUR_API_TOKEN" \
+       -H "Content-Type: application/json" \
+       https://api.example.com/v1/projects
+  ````
+</Request>
+
+<Response tabs="200,401">
+  ```json
+  {
+    "projects": [
+      {
+        "id": "proj_123",
+        "name": "My Project"
+      }
+    ]
+  }
+  ```
+
+  ```json
+  {
+    "error": "Unauthorized",
+    "message": "Invalid token"
+  }
+  ```
+</Response>
+
+## Permission Settings for Projects
+
+Configure project-level permissions to restrict actions like editing or deleting resources.
+
+| Permission | Description | Applicable Roles |
+|------------|-------------|------------------|
+| Read | View project data | All roles |
+| Write | Edit and create items | Editor, Developer, Admin |
+| Delete | Remove resources | Admin only |
+| Invite | Add team members | Admin, Editor |
+
+<Expandable title="Advanced Permission Scopes" default-open="false">
+  Use scopes when generating tokens: `projects:read`, `projects:write`, `workspace:admin`. Select scopes during token creation to limit access.
+</Expandable>
+
+<Callout kind="tip">
+  Review permissions regularly in Workspace Settings > Permissions.
+</Callout>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="book-open" href="/quickstart">
+    Set up your first project after authentication.
+  </Card>
+  <Card title="API Reference" icon="code" href="/introduction" horizontal>
+    Explore full API endpoints and examples.
+  </Card>
+</Columns>

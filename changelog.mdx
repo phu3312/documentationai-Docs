@@ -1,0 +1,108 @@
+---
+title: Changelog
+description: Track the evolution of Phú Duy with details on recent releases, new features, and improvements.
+---
+
+## Recent Releases
+
+Stay informed about the latest updates to Phú Duy. Review release notes below to see new features, improvements, and fixes.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for shared documentation spaces.
+- Introduced customizable themes with support for brand colors like `#3B82F6`.
+
+## Improvements
+
+- Enhanced search functionality with fuzzy matching and filters.
+- Optimized performance for large documentation projects.
+
+## Bug Fixes
+
+- Fixed rendering issues with nested code blocks.
+- Resolved export errors for Markdown and PDF formats.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated version history with diff viewer for page changes.
+- Added API endpoints for programmatic documentation management.
+
+## Bug Fixes
+
+- Corrected authentication token refresh logic.
+- Patched security vulnerability in file upload handling.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core documentation workspace with folders and pages.
+- User management and role-based access control.
+
+## Breaking Changes
+
+- Updated configuration format to YAML for better readability.
+
+</Update>
+
+## Upgrade Instructions
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+    Export your current workspace to avoid data loss.
+
+    ```
+    # Use the export API
+    curl -H "Authorization: Bearer YOUR_TOKEN" \
+         https://api.example.com/v1/export \
+         -o backup.json
+    ```
+  </Step>
+  <Step title="Update Client" icon="download">
+    Install the latest version via your package manager.
+  </Step>
+  <Step title="Migrate Config" icon="settings">
+    Review and update your configuration files.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Subscribe to our RSS feed at `/changelog/rss.xml` or join the community Discord for instant notifications on new releases.
+</Callout>
+
+## Upcoming Roadmap
+
+Discover what's next for Phú Duy. These features are in active development.
+
+<Columns cols={2}>
+  <Card title="AI-Powered Editing" icon="bot" href="/guides/ai-features">
+    Smart content suggestions and auto-formatting.
+  </Card>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="/guides/analytics">
+    Track document views and engagement metrics.
+  </Card>
+  <Card title="Plugin Ecosystem" icon="puzzle" href="/plugins">
+    Extend functionality with community plugins.
+  </Card>
+  <Card title="Mobile App" icon="smartphone" href="/mobile">
+    Edit docs on the go with native apps.
+  </Card>
+</Columns>
+
+<Expandable title="Detailed Roadmap Timeline" default-open="false">
+
+| Quarter | Key Milestones |
+|---------|----------------|
+| Q4 2024 | AI editing beta, analytics dashboard |
+| Q1 2025 | Plugin marketplace launch |
+| Q2 2025 | Mobile app release, enterprise features |
+
+</Expandable>
